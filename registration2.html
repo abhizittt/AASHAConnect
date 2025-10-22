@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Registration | Aasha Connect</title>
+  <link rel="shortcut icon" href="./icon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="family_register.css" />
+  <!-- ✅ QR Code library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+  <!-- 🌸 Navbar -->
+  <nav class="navbar">
+    <div class="logo">AASHA<span>Connect</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Families</a></li>
+      <li><a href="#">Schemes</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🌼 Family Registration Form -->
+  <div class="container">
+    <header>Family Registration Form</header>
+
+    <form id="familyForm" onsubmit="return registerFamily()">
+      <fieldset>
+        <legend>Family Details</legend>
+
+        <label for="fid" data-required="*">Family ID</label>
+        <input type="text" id="fid" placeholder="Auto-generated ID" readonly />
+
+        <label for="fname" data-required="*">Family Head Name</label>
+        <input type="text" id="fname" placeholder="Enter family head's name (e.g. Ramesh Patil)" required />
+
+        <label for="address" data-required="*">Address</label>
+        <input type="text" id="address" placeholder="e.g. 12, Laxmi Nagar, Hadapsar" required />
+
+        <label for="dist" data-required="*">District</label>
+        <input type="text" id="dist" placeholder="Pune" required />
+
+        <label for="state" data-required="*">State</label>
+        <input type="text" id="state" placeholder="Maharashtra" required />
+
+        <label for="pin" data-required="*">Pincode</label>
+        <input type="tel" id="pin" placeholder="e.g. 411028" required />
+
+        <label for="contact">Contact Number</label>
+        <input type="tel" id="contact" placeholder="e.g. 9876543210" />
+
+        <label for="income">Annual Family Income</label>
+        <input type="number" id="income" placeholder="e.g. 120000" />
+
+        <label for="category" data-required="*">Category</label>
+        <select id="category" required>
+          <option value="">Select Category</option>
+          <option>General</option>
+          <option>SC</option>
+          <option>ST</option>
+          <option>OBC</option>
+          <option>Other</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Family Members</legend>
+
+        <label for="memberCount" data-required="*">Number of Family Members</label>
+        <input type="number" id="memberCount" min="1" max="20" placeholder="e.g. 5" required />
+
+        <div id="membersContainer"></div>
+
+        <div class="center">
+          <button type="button" onclick="addMember()">+ Add Member</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Scheme Eligibility</legend>
+
+        <label for="scheme">Applicable Government Schemes</label>
+        <textarea id="scheme" rows="3" placeholder="e.g. PM Awas Yojana, Ayushman Bharat"></textarea>
+
+        <label for="remarks">Remarks / Notes</label>
+        <textarea id="remarks" rows="3" placeholder="Any additional comments or notes"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Verification</legend>
+        <label for="proof">Upload Address Proof (Ration Card / Aadhar)</label>
+        <input type="file" id="proof" />
+
+        <p>
+          <input type="checkbox" id="cb1" required /> I confirm that the above details are correct.
+        </p>
+        <p>
+          <input type="checkbox" id="cb2" required /> I agree to the Terms & Conditions.
+        </p>
+
+        <div class="center">
+          <button type="submit">Register Family</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- 🌸 QR Code Display -->
+    <div id="qrSection" style="display:none; text-align:center; padding:20px;">
+      <h3>Family Registered Successfully 🎉</h3>
+      <p>Family ID: <strong id="qrFamilyId"></strong></p>
+      <div id="qrcode" style="margin:20px auto;"></div>
+      <p>You can scan this QR code to view family details.</p>
+    </div>
+  </div>
+
+  <!-- 🌷 Footer -->
+  <footer>
+    <p>© 2025 AASHAConnect | Empowering Families</p>
+  </footer>
+
+  <!-- 🌸 JavaScript -->
+  <script>
+    let memberIndex = 0;
+
+    function addMember() {
+      memberIndex++;
+      const container = document.getElementById("membersContainer");
+      const memberDiv = document.createElement("div");
+      memberDiv.classList.add("member-entry");
+      memberDiv.innerHTML = `
+        <hr style="margin: 20px 0; border: 1px dashed #f48fb1;" />
+        <h4>Member ${memberIndex}</h4>
+        <label>Name</label>
+        <input type="text" placeholder="Enter member name" required />
+        <label>Age</label>
+        <input type="number" placeholder="e.g. 35" required />
+        <label>Gender</label>
+        <input type="text" placeholder="e.g. Female" required />
+        <label>Relation to Family Head</label>
+        <input type="text" placeholder="e.g. Son, Daughter, Spouse" required />
+        <label>Health Condition</label>
+        <input type="text" placeholder="e.g. Diabetic, Pregnant, None" />
+      `;
+      container.appendChild(memberDiv);
+    }
+
+    function registerFamily() {
+      const familyHead = document.getElementById("fname").value.trim();
+      if (familyHead === "") {
+        alert("Please fill all required details.");
+        return false;
+      }
+
+      // ✅ Generate a unique Family ID
+      const uniqueId = "FAM-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("fid").value = uniqueId;
+
+      // ✅ Display QR section
+      document.getElementById("qrSection").style.display = "block";
+      document.getElementById("qrFamilyId").textContent = uniqueId;
+
+      // ✅ Generate QR code
+      document.getElementById("qrcode").innerHTML = "";
+      new QRCode(document.getElementById("qrcode"), {
+        text: uniqueId,
+        width: 160,
+        height: 160,
+        colorDark: "#e91e63",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      // Optionally clear form
+      document.getElementById("familyForm").reset();
+
+      return false; // Prevent actual form submission for demo
+    }
+  </script>
+</body>
+</html>

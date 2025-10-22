@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aasha Connect</title>
+  <link rel="shortcut icon" href="./icon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="aasha_worker.css" />
+
+</head>
+
+<body>
+  <!-- 🌸 Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">AASHA<span>Connect</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- 🌼 Registration Form -->
+  <div class="container">
+    <header>Aasha Worker Registration</header>
+    <form onsubmit="return validateForm()">
+
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label for="name" data-required="*">Full Name</label>
+        <input type="text" id="name" required  placeholder="Enter your full name (e.g. Savita Patil)"/>
+
+        <label for="gen" data-required="*">Gender</label>
+        <input type="text" id="gen" required placeholder="e.g. Female"/>
+
+        <label for="dates" data-required="*">Date of Birth</label>
+        <input type="date" id="dates" required />
+
+        <label for="cont" data-required="*">Contact Number</label>
+        <input type="tel" id="cont" required placeholder="e.g. 80999xxxxx"/>
+
+        <label for="eem" data-required="*">Email</label>
+        <input type="email" id="eem" required placeholder="e.g. savita.patil@aasha.org" />
+
+        <label for="pswd" data-required="*">Password</label>
+        <div class="password-container">
+        <input type="password" id="pswd" required placeholder="Create a strong password" />
+        <button type="button" class="toggle-password" onclick="togglePassword('pswd', this)">
+            👁️
+        </button>
+        </div>
+
+        <label for="psswd" data-required="*">Confirm Password</label>
+        <div class="password-container">
+        <input type="password" id="psswd" required placeholder="Re-enter your password"/>
+        <button type="button" class="toggle-password" onclick="togglePassword('psswd', this)">
+            👁️
+        </button>
+        <p id="password-error" class="error-message"></p>
+        </div>
+
+
+        <label for="photo">Profile Photo</label>
+        <input type="file" id="photo" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Work Information</legend>
+        <label for="asw" data-required="*">Aasha Worker ID</label>
+        <input type="text" id="asw" placeholder="Enter your assigned ID" />
+
+        <label for="aav">Assigned Area / Village / Ward</label>
+        <input type="text" id="aav" placeholder="e.g. Wadgaon Sheri, Ward 8"/>
+
+        <label for="dist" data-required="*">District</label>
+        <input type="text" id="dist" required placeholder="Pune"/>
+
+        <label for="st" data-required="*">State</label>
+        <input type="text" id="st" required placeholder="Maharashtra" />
+
+        <label for="pin" data-required="*">Pincode</label>
+        <input type="tel" id="pin" required placeholder="e.g. 411014" />
+
+        <label for="phc">Primary Health Center (PHC) / Sub-center Name</label>
+        <input type="text" id="phc" placeholder="e.g. Yerawada PHC"/>
+
+        <label for="sv">Supervisor / Admin Name</label>
+        <input type="text" id="sv" placeholder="e.g. Dr. Anjali Joshi"/>
+
+        <label for="exp">Years of Experience</label>
+        <input type="number" id="exp" min="0" max="50" placeholder="e.g. 4"/>
+      </fieldset>
+
+      <fieldset>
+        <legend>Verification</legend>
+        <label for="proof" data-required="*">Upload ID Proof (Aadhar / Employee ID)</label>
+        <input type="file" id="proof" />
+
+        <p>
+          <input type="checkbox" id="cb1" /> I confirm that the above details
+          are correct.
+        </p>
+        <p>
+          <input type="checkbox" id="cb2" /> I agree to the Terms & Conditions.
+        </p>
+
+        <div class="center">
+          <button type="submit">Register</button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <!-- 🌷 Footer -->
+  <footer>
+    <p>© 2025 AASHAConnect | Empowering Aasha Workers</p>
+  </footer>
+
+  <script>
+  // 🌸 Toggle show/hide password visibility
+  function togglePassword(id, button) {
+    const input = document.getElementById(id);
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    button.textContent = isHidden ? "🙈" : "👁️"; // switch emoji
+  }
+
+  // 🌺 Password match validation
+  function checkPasswordMatch() {
+    const password = document.getElementById("pswd").value;
+    const confirmPassword = document.getElementById("psswd").value;
+    const errorMsg = document.getElementById("password-error");
+
+    if (confirmPassword.length > 0 && password !== confirmPassword) {
+      errorMsg.style.display = "block";
+      errorMsg.textContent = "❌ Passwords do not match.";
+    } else if (password === confirmPassword && confirmPassword.length > 0) {
+      errorMsg.style.display = "block";
+      errorMsg.style.color = "#388e3c";
+      errorMsg.textContent = "✅ Passwords match!";
+    } else {
+      errorMsg.style.display = "none";
+    }
+  }
+  </script>
+
+  <script>
+    function validateForm() {
+  const password = document.getElementById("pswd").value;
+  const confirmPassword = document.getElementById("psswd").value;
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match! Please fix it before submitting.");
+    return false; // stops form submission
+  }
+  return true;
+}
+
+  </script>
+
+  <script>
+  // 🌸 Animate each fieldset as it enters the viewport
+  const sections = document.querySelectorAll("fieldset");
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>

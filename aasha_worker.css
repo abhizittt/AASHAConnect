@@ -1,0 +1,305 @@
+/* 🌸 Reset and General Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(
+      rgba(255, 182, 193, 0.6),
+      rgba(255, 192, 203, 0.6)
+    ),
+    url('https://t4.ftcdn.net/jpg/04/46/41/41/360_F_446414198_b3CAhCoc1Jf3vE08F94T0J6rCWBx6Fmv.jpg')
+      center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🌼 Navigation Bar */
+.navbar {
+  width: 100%;
+  background: linear-gradient(90deg, #e91e63, #f06292);
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: background 0.4s ease;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.logo span {
+  color: #ffe6f0;
+  font-weight: 400;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+/* 🌷 Hover animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background-color: #ffe6f0;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ffe6f0;
+}
+
+/* 🌸 Form Container */
+.container {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 15px;
+  max-width: 800px;
+  width: 90%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  margin: 50px 0;
+  animation: fadeIn 0.7s ease;
+}
+
+header {
+  background-color: #e91e63;
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+form {
+  padding: 40px 50px;
+}
+
+/* 🌼 Fieldset Styling */
+fieldset {
+  border: 2px solid #f48fb1;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 30px;
+  background-color: #fff8fb;
+}
+
+legend {
+  color: #e91e63;
+  font-weight: 600;
+  font-size: 1.2rem;
+  padding: 0 10px;
+}
+
+/* 🩰 Form Fields */
+label {
+  display: block;
+  font-weight: 500;
+  margin: 15px 0 6px;
+  color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+input[type="number"],
+input[type="file"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 10px;
+}
+
+input:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 5px rgba(233, 30, 99, 0.4);
+}
+
+input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.1);
+}
+
+/* 🌺 Buttons */
+button {
+  background-color: #e91e63;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #c2185b;
+  transform: translateY(-2px);
+}
+
+/* 🩷 Alignment and spacing */
+.center {
+  text-align: center;
+  margin-top: 20px;
+}
+
+p {
+  margin-top: 10px;
+  font-size: 0.95rem;
+}
+
+/* 🌷 Footer */
+footer {
+  background-color: #e91e63;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  width: 100%;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+/* ✨ Animations and Responsiveness */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  form {
+    padding: 25px 20px;
+  }
+
+  fieldset {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* 🌟 Smooth Section Reveal Animation */
+fieldset {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+fieldset.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* 🌸 Password Field Styling */
+.password-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.password-container input {
+  width: 100%;
+  padding: 12px 40px 12px 15px; /* space for the eye button */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.password-container input:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 5px rgba(233, 30, 99, 0.4);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #e91e63;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #c2185b;
+}
+
+/* 🌸 Password error styling */
+.error-message {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: 500;
+  display: none; /* Hidden by default */
+}
+
+/* 🌸 Add red * mark for all required fields automatically */
+label[for]::after {
+  content: attr(data-required);
+  color: #d32f2f;
+  margin-left: 4px;
+  font-weight: bold;
+}
+
+input[required] + .toggle-password + label[for]::after {
+  content: attr(data-required);
+  color: #d32f2f;
+}
